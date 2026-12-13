@@ -13,8 +13,12 @@ Mobil öncelikli görsel, ses ve video üretim çalışma alanı.
 - Yakınlaştırma (%50–200)
 - Parlaklık ve kontrast ayarı (%50–150)
 - Görsel düzenleme ayarlarını tek dokunuşla sıfırlama
+- Metin seslendirme önizlemesi (tarayıcının sunduğu konuşma sesleriyle)
+- Dil, ses karakteri, konuşma hızı, ton ve ses seviyesi kontrolleri
+- MP3/WAV ve tarayıcının desteklediği ses dosyalarını projeye yükleme
+- Yüklenen ses için oynatıcı, videoda başlangıç zamanı ve kesim aralığı ayarları
 
-> Proje adı, video oranı, görseller ve görsel ayarları IndexedDB kullanılarak aynı tarayıcı ve cihazda otomatik kaydedilir. Bu kayıt bulut senkronizasyonu değildir; tarayıcı verileri silinirse proje de silinebilir.
+> Proje adı, video oranı, görseller, görsel ayarları, seslendirme metni ve ayarları ile yüklenen ses dosyası ve kesim tercihleri IndexedDB kullanılarak aynı tarayıcı ve cihazda otomatik kaydedilir. Bu kayıt bulut senkronizasyonu değildir; tarayıcı verileri silinirse proje de silinebilir.
 
 ## Yerel geliştirme
 Node.js 20.9 veya üzeri gerekir.
@@ -26,7 +30,7 @@ http://localhost:3000
 
 ## Yol haritası
 1. Görsel stüdyosu
-2. Metinden sese, ses yükleme, hız ve ton kontrolleri
+2. Gerçek TTS servisiyle ses dosyası üretimi ve indirme
 3. Zaman çizelgesi, ses-görsel senkronizasyonu ve altyazı
 4. Arka plan müziği, ses seviyesi ve geçiş efektleri
 5. FFmpeg tabanlı MP4 dışa aktarma
