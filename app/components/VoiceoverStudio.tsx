@@ -34,7 +34,7 @@ export default function VoiceoverStudio({ text, onTextChange, onAudioGenerated, 
     setBusy(true); setStatus("Ses listesi yükleniyor…");
     try {
       const client = await Client.connect(base);
-      const result = await client.predict("/sesleri_getir", {});
+      const result = await client.predict("/sesleri_getir", {}) as { data?: unknown[] };
       const items = result.data?.[0];
       if (Array.isArray(items) && items.length) {
         setVoices(items as Voice[]);
@@ -56,7 +56,7 @@ export default function VoiceoverStudio({ text, onTextChange, onAudioGenerated, 
       const client = await Client.connect(base);
       const percent = Math.round((rate - 1) * 100);
       const rateText = percent >= 0 ? `+${percent}%` : `${percent}%`;
-      const result = await client.predict("/ses_uret", { metin: text.trim(), ses: voice, hiz: rateText });
+      const result = await client.predict("/ses_uret", { metin: text.trim(), ses: voice, hiz: rateText }) as { data?: unknown[] };
       const output = result.data?.[0] as { url?: string; path?: string } | string | undefined;
       const url = typeof output === "string" ? output : output?.url;
       if (!url) throw new Error("Sunucu ses dosyası bağlantısı döndürmedi.");
