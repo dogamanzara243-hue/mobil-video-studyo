@@ -26,6 +26,7 @@ type VideoExporterProps = {
   audioTrimStart: number;
   audioTrimEnd: number;
   audioDuration: number;
+  audioVolume: number;
 };
 
 const CORE_VERSION = "0.12.10";
@@ -87,6 +88,7 @@ export default function VideoExporter({
   audioTrimStart,
   audioTrimEnd,
   audioDuration,
+  audioVolume,
 }: VideoExporterProps) {
   const ffmpegRef = useRef<FFmpeg | null>(null);
   const [resolution, setResolution] = useState<"720" | "1080">("720");
@@ -155,7 +157,7 @@ export default function VideoExporter({
         const delay = Math.max(0, Math.round(audioStartAt * 1000));
         args.push(
           "-filter_complex",
-          `[1:a]atrim=start=${trimStart.toFixed(3)}:end=${Math.max(trimStart + 0.05, trimEnd).toFixed(3)},asetpts=PTS-STARTPTS,adelay=${delay}:all=1[aout]`,
+          `[1:a]atrim=start=${trimStart.toFixed(3)}:end=${Math.max(trimStart + 0.05, trimEnd).toFixed(3)},asetpts=PTS-STARTPTS,volume=${audioVolume.toFixed(2)},adelay=${delay}:all=1[aout]`,
           "-map", "0:v:0", "-map", "[aout]",
           "-c:a", "aac", "-b:a", "192k",
         );
