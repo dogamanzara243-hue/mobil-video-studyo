@@ -1,6 +1,7 @@
 "use client";
 import { useEffect,useMemo,useRef,useState } from "react";
-import { AudioLines,Check,ChevronDown,Clapperboard,Clock3,Crop,Download,Film,ImagePlus,Layers3,Music2,Plus,RotateCw,Settings2,Smartphone,Sparkles,Trash2,Upload,Volume2,WandSparkles,X,Play,Pause } from "lucide-react";\nimport VideoExporter from "./components/VideoExporter";
+import { AudioLines,Check,ChevronDown,Clapperboard,Clock3,Crop,Download,Film,ImagePlus,Layers3,Music2,Plus,RotateCw,Settings2,Smartphone,Sparkles,Trash2,Upload,Volume2,WandSparkles,X,Play,Pause } from "lucide-react";
+import VideoExporter from "./components/VideoExporter";
 
 type ImageItem={id:string;file:File;url:string;duration:number;fit:"cover"|"contain";rotation:number;zoom:number;brightness:number;contrast:number};
 type StoredImage={id:string;blob:Blob;name:string;type:string;lastModified:number;duration:number;fit:"cover"|"contain";rotation:number;zoom:number;brightness:number;contrast:number};
