@@ -32,3 +32,9 @@
 .edit-file{flex-basis:100%}
 .control-group{min-width:145px}
 @media(min-width:761px){.edit-controls .control-group{flex:1}}
+
+
+.save-status.save-pending span{background:#e9b85c}
+.save-status.save-error span{background:#ef7777}
+.save-status.save-pending{color:#e4c77f}
+.save-status.save-error{color:#ff9a9a}
