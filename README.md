@@ -9,6 +9,10 @@ Mobil öncelikli görsel, ses ve video üretim çalışma alanı.
 - Görsel başına 1–60 saniye gösterim süresi
 - 9:16, 16:9 ve 1:1 önizleme oranları
 - Görseli alana sığdırma veya alanı doldurma
+- Seçili görseli 90 derece döndürme
+- Yakınlaştırma (%50–200)
+- Parlaklık ve kontrast ayarı (%50–150)
+- Görsel düzenleme ayarlarını tek dokunuşla sıfırlama
 
 > İlk sürüm dosyaları tarayıcı belleğinde tutar. Sayfa kapatılınca kalıcı saklama yapılmaz; kalıcı proje kaydı sonraki aşamada eklenecektir.
 
