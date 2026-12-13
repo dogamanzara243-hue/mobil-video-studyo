@@ -16,3 +16,13 @@
 @media(max-width:1000px){.sidebar{width:215px}.content{padding:30px 25px}.topbar{padding:0 25px}.edit-controls{gap:12px}.edit-file{min-width:130px}}
 @media(max-width:760px){.sidebar{display:none}.topbar{height:56px;padding:0 17px}.content{padding:26px 16px 24px}.welcome-row{align-items:flex-start;gap:12px}.welcome-row h1{font-size:26px}.welcome-row p{font-size:11px;line-height:1.6;max-width:410px}.project-pill{font-size:8px;white-space:nowrap;margin-top:4px}.project-bar{padding:12px;gap:8px}.project-title input{width:min(45vw,190px)}.project-meta{gap:8px;font-size:9px;flex-direction:column;align-items:flex-start}.project-meta i{display:none}.section-heading{align-items:flex-end}.section-heading h2{font-size:17px}.section-heading p{max-width:250px;line-height:1.5}.primary-button{padding:10px;font-size:10px;white-space:nowrap}.studio-grid{grid-template-columns:1fr}.preview-panel{order:-1}.preview-stage{min-height:290px}.preview-frame{height:235px;width:132px}.preview-frame.ratio-16-9{height:132px;width:235px}.preview-frame.ratio-1-1{height:190px;width:190px}.edit-controls{flex-wrap:wrap;gap:13px}.edit-file{flex-basis:100%}.edit-actions{margin-left:auto}.next-step-card{align-items:flex-start;flex-wrap:wrap}.next-copy{min-width:calc(100% - 60px)}.secondary-button{margin-left:55px}.footer-note{font-size:8px;gap:10px}.format-selector{flex-wrap:wrap}.format-selector>span{flex-basis:100%;margin-bottom:2px}}
 @media(max-width:390px){.welcome-row h1{font-size:23px}.project-pill{display:none}.project-meta{font-size:8px}.edit-controls{gap:10px}.control-group{flex:1}.control-group select{max-width:135px}.secondary-button{margin-left:0}.footer-note{flex-direction:column}}
+
+
+/* Image editing controls */
+.range-control{width:100%;min-width:105px;accent-color:#8b98ff;cursor:pointer}
+.rotation-control{display:flex;align-items:center;gap:6px}
+.rotation-control label{font-size:8px;letter-spacing:.8px;color:#8493ac;margin-right:3px}
+.rotation-control .icon-button{font-size:17px}
+.rotation-control .icon-button:last-child{width:auto;padding:0 9px;font-size:9px}
+.preview-frame img{transition:transform .18s ease,filter .18s ease}
+@media(max-width:760px){.edit-controls .control-group{min-width:calc(50% - 8px)}.rotation-control{width:100%;flex-wrap:wrap}.rotation-control label{width:100%}}
