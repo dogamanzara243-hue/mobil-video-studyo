@@ -14,7 +14,7 @@ Mobil öncelikli görsel, ses ve video üretim çalışma alanı.
 - Parlaklık ve kontrast ayarı (%50–150)
 - Görsel düzenleme ayarlarını tek dokunuşla sıfırlama
 
-> İlk sürüm dosyaları tarayıcı belleğinde tutar. Sayfa kapatılınca kalıcı saklama yapılmaz; kalıcı proje kaydı sonraki aşamada eklenecektir.
+> Proje adı, video oranı, görseller ve görsel ayarları IndexedDB kullanılarak aynı tarayıcı ve cihazda otomatik kaydedilir. Bu kayıt bulut senkronizasyonu değildir; tarayıcı verileri silinirse proje de silinebilir.
 
 ## Yerel geliştirme
 Node.js 20.9 veya üzeri gerekir.
