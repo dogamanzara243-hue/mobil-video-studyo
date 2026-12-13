@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AudioLines, Cloud, LoaderCircle, Play, Volume2 } from "lucide-react";
+import { AudioLines, Cloud, LoaderCircle, Volume2 } from "lucide-react";
 import { Client } from "@gradio/client";
 
 type Voice = { id: string; ad: string };
