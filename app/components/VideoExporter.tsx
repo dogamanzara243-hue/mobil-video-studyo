@@ -127,12 +127,9 @@ export default function VideoExporter({
     setMessage("Görseller video karelerine hazırlanıyor…");
     try {
       const ffmpeg = await getFFmpeg();
-      const height = resolution === "720" ? 1280 : 1920;
-      const width = format === "9:16"
-        ? (resolution === "720" ? 720 : 1080)
-        : format === "16:9"
-          ? (resolution === "720" ? 1280 : 1920)
-          : height;
+      const base = resolution === "720" ? 720 : 1080;
+      const width = format === "9:16" ? base : format === "16:9" ? Math.round(base * 16 / 9) : base;
+      const height = format === "9:16" ? Math.round(base * 16 / 9) : base;
       const lines: string[] = [];
 
       for (let index = 0; index < images.length; index += 1) {
@@ -183,7 +180,7 @@ export default function VideoExporter({
       setMessage("Video hazırlanıyor…");
       const result = await ffmpeg.readFile(output);
       if (typeof result === "string") throw new Error("Video dosyası okunamadı.");
-      const blob = new Blob([result], { type: "video/mp4" });
+      const videoBytes = new Uint8Array(result);\n      const blob = new Blob([videoBytes.buffer as ArrayBuffer], { type: "video/mp4" });
       const url = URL.createObjectURL(blob);
       if (downloadUrl) URL.revokeObjectURL(downloadUrl);
       const name = `${safeFileName(projectName)}.mp4`;
