@@ -26,3 +26,9 @@
 .rotation-control .icon-button:last-child{width:auto;padding:0 9px;font-size:9px}
 .preview-frame img{transition:transform .18s ease,filter .18s ease}
 @media(max-width:760px){.edit-controls .control-group{min-width:calc(50% - 8px)}.rotation-control{width:100%;flex-wrap:wrap}.rotation-control label{width:100%}}
+
+
+.edit-controls{flex-wrap:wrap;gap:14px}
+.edit-file{flex-basis:100%}
+.control-group{min-width:145px}
+@media(min-width:761px){.edit-controls .control-group{flex:1}}
