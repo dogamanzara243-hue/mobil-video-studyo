@@ -141,7 +141,7 @@ export default function VideoExporter({
       }
       const lastName = `frame_${String(images.length - 1).padStart(4, "0")}.png`;
       lines.push(`file '${lastName}'`);
-      await ffmpeg.writeFile("timeline.txt", new TextEncoder().encode(lines.join("\\n")));
+      await ffmpeg.writeFile("timeline.txt", new TextEncoder().encode(lines.join("\n")));
 
       const totalDuration = images.reduce((sum, image) => sum + image.duration, 0);
       const args = ["-f", "concat", "-safe", "0", "-i", "timeline.txt"];
