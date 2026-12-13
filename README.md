@@ -1,1 +1,32 @@
-# mobil-video-studyo
+# Mobil Video Stüdyosu
+
+Mobil öncelikli görsel, ses ve video üretim çalışma alanı.
+
+## İlk sürüm
+- Mobil uyumlu çalışma alanı
+- Çoklu görsel seçimi ve sürükle-bırak yükleme
+- Görsel seçme ve sıralama
+- Görsel başına 1–60 saniye gösterim süresi
+- 9:16, 16:9 ve 1:1 önizleme oranları
+- Görseli alana sığdırma veya alanı doldurma
+
+> İlk sürüm dosyaları tarayıcı belleğinde tutar. Sayfa kapatılınca kalıcı saklama yapılmaz; kalıcı proje kaydı sonraki aşamada eklenecektir.
+
+## Yerel geliştirme
+Node.js 20.9 veya üzeri gerekir.
+```bash
+npm install
+npm run dev
+```
+http://localhost:3000
+
+## Yol haritası
+1. Görsel stüdyosu
+2. Metinden sese, ses yükleme, hız ve ton kontrolleri
+3. Zaman çizelgesi, ses-görsel senkronizasyonu ve altyazı
+4. Arka plan müziği, ses seviyesi ve geçiş efektleri
+5. FFmpeg tabanlı MP4 dışa aktarma
+6. Kalıcı proje ve medya depolama
+
+## Mimari hedef
+Next.js + React + TypeScript; TTS için değiştirilebilir servis katmanı; video için FFmpeg iş kuyruğu; kalıcı veriler için Supabase. Gizli anahtarlar istemci tarafına konulmamalıdır.
