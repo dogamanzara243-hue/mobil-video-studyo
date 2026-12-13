@@ -17,6 +17,9 @@ Mobil öncelikli görsel, ses ve video üretim çalışma alanı.
 - Dil, ses karakteri, konuşma hızı, ton ve ses seviyesi kontrolleri
 - MP3/WAV ve tarayıcının desteklediği ses dosyalarını projeye yükleme
 - Yüklenen ses için oynatıcı, videoda başlangıç zamanı ve kesim aralığı ayarları
+- Görseller için etkileşimli zaman çizelgesi ve sürükle-bırak sıralama
+- Zaman çizelgesinde oynatma, duraklatma ve konum seçimi
+- Görsel ve ses kliplerinin süreye göre görsel yerleşimi
 
 > Proje adı, video oranı, görseller, görsel ayarları, seslendirme metni ve ayarları ile yüklenen ses dosyası ve kesim tercihleri IndexedDB kullanılarak aynı tarayıcı ve cihazda otomatik kaydedilir. Bu kayıt bulut senkronizasyonu değildir; tarayıcı verileri silinirse proje de silinebilir.
 
@@ -31,7 +34,7 @@ http://localhost:3000
 ## Yol haritası
 1. Görsel stüdyosu
 2. Gerçek TTS servisiyle ses dosyası üretimi ve indirme
-3. Zaman çizelgesi, ses-görsel senkronizasyonu ve altyazı
+3. Zaman çizelgesinde gerçek ses-görsel senkronizasyonu ve altyazı
 4. Arka plan müziği, ses seviyesi ve geçiş efektleri
 5. FFmpeg tabanlı MP4 dışa aktarma
 6. Kalıcı proje ve medya depolama
