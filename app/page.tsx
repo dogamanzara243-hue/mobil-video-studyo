@@ -41,7 +41,7 @@ export default function Home(){
  function removeAudio(){if(audioUrl)URL.revokeObjectURL(audioUrl);setAudioFile(null);setAudioUrl(null);setAudioDuration(0);setAudioStartAt(0);setAudioTrimStart(0);setAudioTrimEnd(0);}
  function addFiles(list:FileList|File[]){const valid=Array.from(list).filter(f=>f.type.startsWith("image/"));if(!valid.length){setNotice("Lütfen bir görsel dosyası seç.");return;}const added=valid.map(file=>({id:crypto.randomUUID(),file,url:URL.createObjectURL(file),duration:4,fit:"cover" as const,rotation:0,zoom:100,brightness:100,contrast:100}));setImages(old=>[...old,...added]);setSelectedId(added[0].id);setTimelinePreviewActive(false);setNotice(valid.length+" görsel eklendi.");}
  function updateSelected(patch:Partial<ImageItem>){if(!selected)return;setImages(old=>old.map(item=>item.id===selected.id?{...item,...patch}:item));}
- function removeSelected(){if(!selected)return;URL.revokeObjectURL(selected.url);const rest=images.filter(x=>x.id!==selected.id);setImages(rest);setSelectedId(rest[0]?.id??null);}
+ function removeSelected(){if(!selected)return;setIsPlaying(false);setTimelinePreviewActive(false);URL.revokeObjectURL(selected.url);const rest=images.filter(x=>x.id!==selected.id);setImages(rest);setSelectedId(rest[0]?.id??null);}
  function moveImage(i:number,d:-1|1){const next=[...images],j=i+d;if(j<0||j>=next.length)return;[next[i],next[j]]=[next[j],next[i]];setImages(next);}
  return <main className="app-shell">
  <aside className="sidebar"><a className="brand" href="#"><span className="brand-mark"><Clapperboard size={21}/></span><span><strong>video<span className="brand-accent">stüdyo</span></strong><small>CREATIVE WORKSPACE</small></span></a>
