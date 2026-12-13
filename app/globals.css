@@ -67,3 +67,7 @@
 /* Combined media export controls */
 .video-clip-row.selected{border-color:#7886f0;background:#202d4a}.video-clip-select{cursor:pointer;border:0;background:transparent}.video-clip-thumb{width:48px;height:36px;object-fit:cover;border-radius:5px;background:#080d18;flex-shrink:0}.video-clip-editor{grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr)}.export-subtitle-settings{margin-top:17px;padding:13px;border:1px solid #2c3a55;border-radius:9px;background:#111b2d}.export-subtitle-input{min-height:78px}.export-subtitle-settings .voice-settings{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:620px){.video-clip-editor{grid-template-columns:1fr}.export-subtitle-settings .voice-settings{grid-template-columns:1fr}}
+
+
+/* Mixed image/video timeline */
+.video-track .track-content{background:#111c30}.video-timeline-clip{background:linear-gradient(135deg,#405078,#293a5b);border-color:#6476a4;cursor:default}.video-timeline-clip span{background:linear-gradient(transparent,#080d19b8)}
