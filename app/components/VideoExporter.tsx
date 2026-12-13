@@ -180,7 +180,8 @@ export default function VideoExporter({
       setMessage("Video hazırlanıyor…");
       const result = await ffmpeg.readFile(output);
       if (typeof result === "string") throw new Error("Video dosyası okunamadı.");
-      const videoBytes = new Uint8Array(result);\n      const blob = new Blob([videoBytes.buffer as ArrayBuffer], { type: "video/mp4" });
+      const videoBytes = new Uint8Array(result);
+      const blob = new Blob([videoBytes.buffer as ArrayBuffer], { type: "video/mp4" });
       const url = URL.createObjectURL(blob);
       if (downloadUrl) URL.revokeObjectURL(downloadUrl);
       const name = `${safeFileName(projectName)}.mp4`;
