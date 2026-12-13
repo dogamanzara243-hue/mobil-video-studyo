@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Film, Plus, Trash2, ArrowUp, ArrowDown, Scissors } from "lucide-react";
 
 export type VideoClip = { id: string; file: File; url: string; duration: number; trimStart: number; trimEnd: number };
@@ -9,7 +9,8 @@ type Props = { clips: VideoClip[]; onChange: (clips: VideoClip[]) => void };
 
 export default function VideoClipStudio({ clips, onChange }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const selected = clips[0] ?? null;
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = clips.find(clip => clip.id === selectedId) ?? clips[0] ?? null;
   const total = clips.reduce((sum, clip) => sum + Math.max(0, (clip.trimEnd || clip.duration) - clip.trimStart), 0);
 
   function addFiles(files: FileList | File[]) {
@@ -38,9 +39,9 @@ export default function VideoClipStudio({ clips, onChange }: Props) {
       </div>
       <input ref={inputRef} className="hidden-input" type="file" accept="video/*" multiple onChange={event => { if (event.target.files) addFiles(event.target.files); event.currentTarget.value = ""; }}/>
       {clips.length > 0 ? <>
-        <div className="video-clip-list">{clips.map((clip, index) => <div className="video-clip-row" key={clip.id}>
-          <div className="video-clip-select"><Film size={16}/><span><strong>{clip.file.name}</strong><small>{clip.duration ? Math.max(0, (clip.trimEnd || clip.duration) - clip.trimStart).toFixed(1) + " sn · " : ""}{(clip.file.size / 1024 / 1024).toFixed(1)} MB</small></span></div>
-          <div className="video-clip-actions"><button className="icon-button" title="Yukarı taşı" onClick={() => move(index, -1)}><ArrowUp size={14}/></button><button className="icon-button" title="Aşağı taşı" onClick={() => move(index, 1)}><ArrowDown size={14}/></button><button className="icon-button" title="Klibi kaldır" onClick={() => remove(clip.id)}><Trash2 size={14}/></button></div>
+        <div className="video-clip-list">{clips.map((clip, index) => <div className={"video-clip-row " + (selected?.id === clip.id ? "selected" : "")} key={clip.id}>
+          <button className="video-clip-select" onClick={() => setSelectedId(clip.id)}><Film size={16}/><span><strong>{clip.file.name}</strong><small>{clip.duration ? Math.max(0, (clip.trimEnd || clip.duration) - clip.trimStart).toFixed(1) + " sn · " : ""}{(clip.file.size / 1024 / 1024).toFixed(1)} MB</small></span></button>
+          <div className="video-clip-actions"><button className="icon-button" title="Yukarı taşı" onClick={() => move(index, -1)}><ArrowUp size={14}/></button><button className="icon-button" title="Aşağı taşı" onClick={() => move(index, 1)}><ArrowDown size={14}/></button><button className="icon-button" title="Klibi kaldır" onClick={() => { remove(clip.id); if (selectedId === clip.id) setSelectedId(null); }}><Trash2 size={14}/></button></div>
           <video className="video-clip-thumb" src={clip.url} muted playsInline preload="metadata" onLoadedMetadata={event => { const duration = Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0; if (duration && clip.duration !== duration) update(clip.id, { duration, trimEnd: clip.trimEnd === 0 ? duration : Math.min(clip.trimEnd, duration) }); }}/>
         </div>)}</div>
         {selected && <div className="video-clip-editor">
