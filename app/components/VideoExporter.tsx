@@ -129,17 +129,17 @@ export default function VideoExporter(props: Props) {
         if (entry.kind === "image") {
           const frame = `still_${String(index).padStart(4, "0")}.png`;
           await ffmpeg.writeFile(frame, await imageToPng(entry.item, width, height));
-          const code = await ffmpeg.exec(["-loop", "1", "-framerate", "30", "-t", duration.toFixed(3), "-i", frame, "-vf", filter, "-an", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23", "-t", duration.toFixed(3), segment]);
+          const code = await ffmpeg.exec(["-y", "-loop", "1", "-framerate", "30", "-t", duration.toFixed(3), "-i", frame, "-vf", filter, "-an", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23", "-t", duration.toFixed(3), segment]);
           if (code !== 0) throw new Error("Görsel klip kodlanamadı.");
-          await ffmpeg.exec(["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100", "-t", duration.toFixed(3), "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "2", audioSegment]);
+          await ffmpeg.exec(["-y", "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100", "-t", duration.toFixed(3), "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "2", audioSegment]);
         } else {
           const input = `source_video_${index}.${extOf(entry.item.file)}`;
           await ffmpeg.writeFile(input, new Uint8Array(await entry.item.file.arrayBuffer()));
-          const code = await ffmpeg.exec(["-ss", entry.item.trimStart.toFixed(3), "-i", input, "-t", duration.toFixed(3), "-vf", filter, "-an", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23", "-t", duration.toFixed(3), segment]);
+          const code = await ffmpeg.exec(["-y", "-ss", entry.item.trimStart.toFixed(3), "-i", input, "-t", duration.toFixed(3), "-vf", filter, "-an", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23", "-t", duration.toFixed(3), segment]);
           if (code !== 0) throw new Error(`Video klibi dönüştürülemedi: ${entry.item.file.name}`);
           const audioCode = await ffmpeg.exec(["-ss", entry.item.trimStart.toFixed(3), "-i", input, "-t", duration.toFixed(3), "-vn", "-af", `volume=${originalAudioVolume.toFixed(2)},aresample=44100,apad`, "-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le", audioSegment]);
           if (audioCode !== 0) {
-            await ffmpeg.exec(["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100", "-t", duration.toFixed(3), "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "2", audioSegment]);
+            await ffmpeg.exec(["-y", "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100", "-t", duration.toFixed(3), "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "2", audioSegment]);
           }
         }
         videoFiles.push(segment); audioFiles.push(audioSegment);
@@ -147,10 +147,10 @@ export default function VideoExporter(props: Props) {
       await ffmpeg.writeFile("video_concat.txt", new TextEncoder().encode(videoFiles.map(file => `file '${file}'`).join("\n")));
       await ffmpeg.writeFile("audio_concat.txt", new TextEncoder().encode(audioFiles.map(file => `file '${file}'`).join("\n")));
       setMessage("Klipler birleştiriliyor…");
-      if (await ffmpeg.exec(["-f", "concat", "-safe", "0", "-i", "video_concat.txt", "-c", "copy", "joined_video.mp4"]) !== 0) throw new Error("Video klipleri birleştirilemedi.");
-      if (await ffmpeg.exec(["-f", "concat", "-safe", "0", "-i", "audio_concat.txt", "-c:a", "pcm_s16le", "joined_audio.wav"]) !== 0) throw new Error("Klip sesleri birleştirilemedi.");
+      if (await ffmpeg.exec(["-y", "-f", "concat", "-safe", "0", "-i", "video_concat.txt", "-c", "copy", "joined_video.mp4"]) !== 0) throw new Error("Video klipleri birleştirilemedi.");
+      if (await ffmpeg.exec(["-y", "-f", "concat", "-safe", "0", "-i", "audio_concat.txt", "-c:a", "pcm_s16le", "joined_audio.wav"]) !== 0) throw new Error("Klip sesleri birleştirilemedi.");
 
-      const args = ["-i", "joined_video.mp4", "-i", "joined_audio.wav"];
+      const args = ["-y", "-i", "joined_video.mp4", "-i", "joined_audio.wav"];
       const filters: string[] = [];
       let nextInput = 2;
       let audioLabel = "1:a";
@@ -158,6 +158,7 @@ export default function VideoExporter(props: Props) {
         const extension = extOf(audioFile); const musicInput = `background_music.${extension}`;
         await ffmpeg.writeFile(musicInput, new Uint8Array(await audioFile.arrayBuffer()));
         args.push("-i", musicInput);
+        nextInput += 1;
         const trimStart = Math.max(0, audioTrimStart);
         const trimEnd = audioTrimEnd > trimStart ? audioTrimEnd : (audioDuration || totalDuration);
         const delay = Math.max(0, Math.round(audioStartAt * 1000));
