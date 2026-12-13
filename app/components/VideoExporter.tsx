@@ -137,7 +137,7 @@ export default function VideoExporter(props: Props) {
           await ffmpeg.writeFile(input, new Uint8Array(await entry.item.file.arrayBuffer()));
           const code = await ffmpeg.exec(["-y", "-ss", entry.item.trimStart.toFixed(3), "-i", input, "-t", duration.toFixed(3), "-vf", filter, "-an", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23", "-t", duration.toFixed(3), segment]);
           if (code !== 0) throw new Error(`Video klibi dönüştürülemedi: ${entry.item.file.name}`);
-          const audioCode = await ffmpeg.exec(["-ss", entry.item.trimStart.toFixed(3), "-i", input, "-t", duration.toFixed(3), "-vn", "-af", `volume=${originalAudioVolume.toFixed(2)},aresample=44100,apad`, "-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le", audioSegment]);
+          const audioCode = await ffmpeg.exec(["-y", "-ss", entry.item.trimStart.toFixed(3), "-i", input, "-t", duration.toFixed(3), "-vn", "-af", `volume=${originalAudioVolume.toFixed(2)},aresample=44100,apad`, "-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le", audioSegment]);
           if (audioCode !== 0) {
             await ffmpeg.exec(["-y", "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100", "-t", duration.toFixed(3), "-c:a", "pcm_s16le", "-ar", "44100", "-ac", "2", audioSegment]);
           }
